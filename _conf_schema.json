@@ -1,0 +1,8 @@
+{
+  "mark_first_response": {
+    "description": "是否在首次回复时也添加标记",
+    "hint": "开启后，当前会话第一次成功拿到模型回复时也会添加一次标记，便于建立基线。",
+    "type": "bool",
+    "default": true
+  }
+}

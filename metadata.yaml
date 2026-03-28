@@ -1,0 +1,7 @@
+name: astrbot_plugin_model_change_marker
+display_name: 模型变化标记
+desc: 当本次回复模型相对上一次发生变化时，在回复开头追加模型首字母标记。
+help: 无需命令，插件会在全局模型回复阶段自动工作。
+version: v1.0.0
+author: Codex
+repo: https://github.com/188zjl/astrbot-plugin-model-change-marker
