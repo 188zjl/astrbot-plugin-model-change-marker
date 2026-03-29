@@ -4,26 +4,27 @@ AstrBot 通用插件：当本次回复使用的模型，相对上一次成功回
 
 例如：
 
-- 本次实际模型是 `grok-4.20-beta`
-- 回复开头会被追加为 `（g）`
+- 上一次模型是 `gpt-4.1-mini`
+- 这一次模型切换成 `claude-sonnet-4`
+- 那么这一条回复开头会被加上 `（c）`
 
-这个标记的设计目标是：
+这个标记的目的主要是：
 
-- 方便观察模型是否切换
-- 方便观察是否发生 fallback
-- 标记只给用户看，不给模型看
+- 观察模型是否发生切换
+- 观察是否发生 fallback
+- 让用户快速识别本次实际使用的模型链路
 
 ## 这不是命令插件
 
-这个插件不依赖 `/search`、`/tempask` 或其它特定命令。
+这个插件不依赖 `/search`、`/tempask` 或其他特定命令。
 
-它会在 AstrBot 的全局 LLM 响应钩子中工作，所以普通对话、临时模型调用、以及其它依赖标准 LLM 输出链路的插件回复，都可以被它处理。
+它工作在 AstrBot 的全局 LLM 响应链路上，所以普通对话、临时切模、以及其他依赖标准 LLM 输出链路的插件回复，都可能被它处理。
 
 ## 工作机制
 
 插件分两步工作：
 
-1. 在 `on_llm_response` 阶段记录这次实际模型名
+1. 在 `on_llm_response` 阶段记录这次实际使用的模型名
 2. 在 `on_decorating_result` 阶段给最终发出去的消息前面加标记
 
 因此：
@@ -41,11 +42,9 @@ AstrBot 通用插件：当本次回复使用的模型，相对上一次成功回
 
 ## 模型名来源
 
-插件优先从 LLM 的最终响应对象中读取实际模型名。
+插件优先从最终响应对象里读取实际模型名。
 
-这意味着在很多 OpenAI 兼容链路中，如果真的发生了 fallback，插件有机会拿到 fallback 后的真实模型名，而不只是默认配置名。
-
-如果当前 provider 没有暴露实际模型名，插件会退回到请求模型名或当前 provider id 进行推断。
+如果当前 provider 没有暴露真实模型名，插件会退回到请求模型名或当前 provider id 进行推断。
 
 ## 配置项
 
@@ -53,7 +52,7 @@ AstrBot 通用插件：当本次回复使用的模型，相对上一次成功回
 
 ### `mark_first_response`
 
-- `true`：首次回复也加标记
+- `true`：首次成功回复也加标记
 - `false`：只有和上一次不同才加标记
 
 ## 安装
@@ -70,11 +69,11 @@ AstrBot/data/plugins/astrbot_plugin_model_change_marker
 
 ```text
 astrbot_plugin_model_change_marker/
-├─ main.py
-├─ metadata.yaml
-└─ _conf_schema.json
+├── main.py
+├── metadata.yaml
+└── _conf_schema.json
 ```
 
-## 许可证
+## 许可
 
 MIT
